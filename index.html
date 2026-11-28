@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clubline – Campus Club and Activity Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fc;--surface:#fff;--ink:#14183d;--muted:#5b6082;--line:#dde1f2;--blue:#3346ff;--blue-ink:#fff;--sun:#ffcb47;--mint:#1fbf8f;--pink:#ff6b9a;--shadow:0 1px 0 var(--line);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1230;--surface:#181c46;--ink:#eef0ff;--muted:#a3a8d6;--line:#2b3070;--blue:#7b88ff;--blue-ink:#0f1230}}
+:root[data-theme="dark"]{--bg:#0f1230;--surface:#181c46;--ink:#eef0ff;--muted:#a3a8d6;--line:#2b3070;--blue:#7b88ff;--blue-ink:#0f1230}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sun);margin-left:3px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:8px 12px;border-radius:99px;text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{background:var(--surface);color:var(--ink)}
+.pts{background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:99px;font-weight:600;font-size:14px;white-space:nowrap}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(40px,7.5vw,88px);font-weight:800;max-width:11ch}
+.hero p{font-size:19px;color:var(--muted);max-width:52ch;margin:20px 0 28px}
+.search{display:flex;gap:8px;max-width:560px;background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:6px}
+.search input{flex:1;border:0;background:transparent;padding:10px 12px;min-width:0}.search input:focus{outline:0}
+.btn{border:0;border-radius:11px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--blue);color:var(--blue-ink)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.on{background:var(--mint);color:#06281e}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;color:var(--muted)}
+.stats b{display:block;font:800 30px "Bricolage Grotesque",sans-serif;color:var(--ink)}
+section{padding:44px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.head h2{font-size:clamp(30px,4.5vw,46px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:99px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.club{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.club:nth-child(3n+1) .badge{background:var(--sun);color:#3a2b00}
+.club:nth-child(3n+2) .badge{background:var(--pink);color:#3d0017}
+.club:nth-child(3n) .badge{background:var(--mint);color:#06281e}
+.badge{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:800 22px "Bricolage Grotesque",sans-serif}
+.club h3{font-size:22px}.club p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
+.ev{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.date{text-align:center;background:var(--bg);border-radius:12px;padding:8px 0;line-height:1.1}
+.date b{display:block;font:800 26px "Bricolage Grotesque",sans-serif}.date span{font-size:13px;color:var(--muted)}
+.ev h3{font-size:19px;margin-bottom:4px}.ev small{color:var(--muted)}
+.panel{background:var(--ink);color:var(--bg);border-radius:22px;padding:22px;position:sticky;top:84px}
+.panel h3{font-size:26px;margin-bottom:6px}.panel p{color:inherit;opacity:.75;margin:0 0 14px}
+.panel ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.panel li{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;font-size:15px}
+.level{height:10px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.level div{height:100%;background:var(--sun);width:0;transition:width .5s}
+form.idea{display:grid;gap:12px;max-width:620px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:500;transition:transform .3s;z-index:50}
+.toast.show{transform:translate(-50%,0)}
+.empty{color:var(--muted);padding:20px;border:1.5px dashed var(--line);border-radius:14px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.panel{position:static}nav a:not(.keep){display:none}}
+@media(max-width:520px){.ev{grid-template-columns:56px 1fr}.ev .btn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top">Clubline<i></i></a>
+<nav><a href="#clubs">Clubs</a><a href="#events">Events</a><a href="#propose">Start a club</a><a class="keep" href="#me">My campus</a></nav>
+<span class="pts" id="pts">0 pts</span>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<h1>Find your people on campus.</h1>
+<p>Browse every club, join in one tap, and RSVP to this month’s events. Every join and RSVP earns activity points toward your campus level.</p>
+<div class="search" role="search"><input id="q" type="search" placeholder="Search clubs: coding, cricket, music…" aria-label="Search clubs"><button class="btn" onclick="document.getElementById('clubs').scrollIntoView()">Search clubs</button></div>
+<div class="stats"><div><b id="sc">0</b>clubs</div><div><b id="se">0</b>upcoming events</div><div><b id="sm">0</b>members joined</div></div>
+</div>
+
+<section id="clubs"><div class="wrap">
+<div class="head"><h2>Clubs</h2><div class="chips" id="chips" role="group" aria-label="Filter by category"></div></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section id="events"><div class="wrap two">
+<div><div class="head"><h2>Upcoming events</h2></div><div id="evs"></div></div>
+<aside class="panel" id="me">
+<h3>My campus</h3><p id="lvl">Level 1 · Newcomer</p>
+<div class="level"><div id="bar"></div></div><p id="next" style="font-size:14px"></p>
+<b>Clubs joined</b><ul id="mine"></ul>
+<b>Events going</b><ul id="going"></ul>
+<button class="btn ghost" style="color:var(--bg);border-color:rgba(255,255,255,.35)" onclick="resetAll()">Reset my activity</button>
+</aside>
+</div></section>
+
+<section id="propose"><div class="wrap">
+<div class="head"><h2>Start a new club</h2></div>
+<form class="idea" id="idea">
+<label>Club name<input id="n" required maxlength="40" placeholder="Robotics Society"></label>
+<label>Category<select id="c"></select></label>
+<label>What will members do?<textarea id="d" rows="3" required maxlength="200" placeholder="Build line-following robots every Saturday."></textarea></label>
+<button class="btn" type="submit">Submit club idea</button>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">Clubline – the online campus club and activity portal. Demo project: joins, RSVPs and ideas are kept on this device only.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CATS=["Tech","Sports","Arts","Service","Academic"];
+var CLUBS=[
+{id:1,n:"Code & Build Club",c:"Tech",d:"Weekly coding sessions, hackathons and open-source sprints for every level.",m:86},
+{id:2,n:"AI/ML Study Circle",c:"Tech",d:"Read papers, train models and present small projects together.",m:64},
+{id:3,n:"Cricket Club",c:"Sports",d:"Nets practice twice a week and inter-department tournaments.",m:120},
+{id:4,n:"Football & Fitness",c:"Sports",d:"Morning drills, friendly matches and a shared training plan.",m:74},
+{id:5,n:"Music & Rhythm",c:"Arts",d:"Bands, solo vocals and instrument jams ahead of the cultural fest.",m:58},
+{id:6,n:"Drama & Dance Troupe",c:"Arts",d:"Stage plays, street theatre and choreography workshops.",m:49},
+{id:7,n:"NSS Volunteers",c:"Service",d:"Tree planting, blood donation camps and village teaching visits.",m:140},
+{id:8,n:"Green Campus Team",c:"Service",d:"Cut waste and save energy across classrooms and hostels.",m:37},
+{id:9,n:"Maths & Puzzle League",c:"Academic",d:"Problem-solving nights, quizzes and exam-prep study groups.",m:42},
+{id:10,n:"Public Speaking Forum",c:"Academic",d:"Practice debates, extempore rounds and interview confidence.",m:55}];
+var EVENTS=[
+{id:1,t:"Intro to Git and GitHub",cl:"Code & Build Club",dt:"2026-12-03",tm:"4:00 PM",pl:"Lab 2",n:41},
+{id:2,t:"Inter-department Cricket Cup",cl:"Cricket Club",dt:"2026-12-06",tm:"8:00 AM",pl:"Main ground",n:96},
+{id:3,t:"Blood Donation Camp",cl:"NSS Volunteers",dt:"2026-12-09",tm:"10:00 AM",pl:"Auditorium",n:63},
+{id:4,t:"Open Mic Evening",cl:"Music & Rhythm",dt:"2026-12-12",tm:"5:30 PM",pl:"Amphitheatre",n:52},
+{id:5,t:"Build Your First ML Model",cl:"AI/ML Study Circle",dt:"2026-12-15",tm:"2:00 PM",pl:"Seminar hall",n:58},
+{id:6,t:"Switch-Off Energy Audit",cl:"Green Campus Team",dt:"2026-12-18",tm:"11:00 AM",pl:"Block A",n:22}];
+var S={joined:[],going:[],ideas:0};
+try{var raw=localStorage.getItem("clubline");if(raw)S=JSON.parse(raw)}catch(e){}
+var cat="All",$=function(i){return document.getElementById(i)};
+function save(){try{localStorage.setItem("clubline",JSON.stringify(S))}catch(e){}}
+function toast(m){var t=$("toast");t.textContent=m;t.className="toast show";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className="toast"},2200)}
+function pts(){return S.joined.length*10+S.going.length*5+S.ideas*15}
+var LV=[[0,"Newcomer"],[20,"Explorer"],[50,"Regular"],[90,"Campus Star"],[140,"Legend"]];
+function toggle(arr,id,msg,off){var i=S[arr].indexOf(id);if(i<0){S[arr].push(id);toast(msg)}else{S[arr].splice(i,1);toast(off)}save();render()}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var q=$("q").value.toLowerCase().trim();
+ $("chips").innerHTML=["All"].concat(CATS).map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+ var list=CLUBS.filter(function(c){return(cat==="All"||c.c===cat)&&(c.n+c.d+c.c).toLowerCase().indexOf(q)>-1});
+ $("grid").innerHTML=list.length?list.map(function(c){var j=S.joined.indexOf(c.id)>-1;
+  return '<article class="club"><div class="badge">'+esc(c.n[0])+'</div><h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p><div class="meta"><span>'+(c.m+(j?1:0))+' members · '+c.c+'</span></div><button class="btn'+(j?' on':'')+'" data-j="'+c.id+'">'+(j?'Joined – leave club':'Join club')+'</button></article>'}).join(""):'<div class="empty">No clubs match “'+esc(q)+'”. Clear the search or start a new club below.</div>';
+ $("evs").innerHTML=EVENTS.map(function(e){var g=S.going.indexOf(e.id)>-1,d=new Date(e.dt+"T00:00");
+  return '<div class="ev"><div class="date"><b>'+d.getDate()+'</b><span>'+d.toLocaleString("en",{month:"short"})+'</span></div><div><h3>'+esc(e.t)+'</h3><small>'+esc(e.cl)+' · '+e.tm+' · '+e.pl+' · '+(e.n+(g?1:0))+' going</small></div><button class="btn'+(g?' on':' ghost')+'" data-g="'+e.id+'">'+(g?'Going – cancel':'RSVP')+'</button></div>'}).join("");
+ var p=pts(),lv=0;LV.forEach(function(l,i){if(p>=l[0])lv=i});
+ var nx=LV[lv+1];$("pts").textContent=p+" pts";
+ $("lvl").textContent="Level "+(lv+1)+" · "+LV[lv][1];
+ $("bar").style.width=(nx?Math.round((p-LV[lv][0])/(nx[0]-LV[lv][0])*100):100)+"%";
+ $("next").textContent=nx?(nx[0]-p)+" points to "+nx[1]:"Top level reached.";
+ var m=CLUBS.filter(function(c){return S.joined.indexOf(c.id)>-1}),gg=EVENTS.filter(function(e){return S.going.indexOf(e.id)>-1});
+ $("mine").innerHTML=m.length?m.map(function(c){return"<li>"+esc(c.n)+"</li>"}).join(""):"<li>Join a club to see it here.</li>";
+ $("going").innerHTML=gg.length?gg.map(function(e){return"<li>"+esc(e.t)+"</li>"}).join(""):"<li>RSVP to an event to see it here.</li>";
+ $("sc").textContent=CLUBS.length;$("se").textContent=EVENTS.length;
+ $("sm").textContent=CLUBS.reduce(function(a,c){return a+c.m},0)+S.joined.length;
+}
+function resetAll(){S={joined:[],going:[],ideas:0};save();render();toast("Activity reset")}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.c){cat=b.dataset.c;render()}
+ else if(b.dataset.j){var id=+b.dataset.j;toggle("joined",id,"Joined! +10 points","You left the club")}
+ else if(b.dataset.g){var id2=+b.dataset.g;toggle("going",id2,"RSVP saved! +5 points","RSVP cancelled")}
+});
+$("q").addEventListener("input",render);
+$("c").innerHTML=CATS.map(function(c){return"<option>"+c+"</option>"}).join("");
+$("idea").addEventListener("submit",function(e){e.preventDefault();
+ var n=$("n").value.trim(),d=$("d").value.trim();if(!n||!d)return;
+ CLUBS.push({id:Date.now(),n:n,c:$("c").value,d:d,m:1});S.ideas++;save();
+ e.target.reset();render();toast("Idea submitted and listed! +15 points");$("clubs").scrollIntoView()});
+render();
+</script>
+</body>
+</html>
